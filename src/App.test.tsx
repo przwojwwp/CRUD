@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
-import App from "./App";
+import { App } from "./App";
 
-test("renders welcome heading", () => {
+test("renders loading state initially", () => {
   render(<App />);
-  const headingElement = screen.getByText(/Welcome to My React CRUD App/i);
-  expect(headingElement).toBeInTheDocument();
+  const loadingElement = screen.getByText(/Loading.../i);
+  expect(loadingElement).toBeInTheDocument();
 });

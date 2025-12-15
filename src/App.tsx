@@ -1,23 +1,23 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import "./App.css";
-
-type Post = {
-  id: number;
-  userId: number;
-  title: string;
-  content: string;
-};
+import { Posts } from "./components/Posts/Posts";
+import { Post } from "./types/types";
 
 const API_URL = "https://my-json-server.typicode.com/przwojwwp/crud/posts";
 
-function App() {
+export const App = () => {
   const [posts, setPosts] = useState<Post[]>([]);
 
   useEffect(() => {
     const fetchPosts = async () => {
       try {
         const response = await fetch(API_URL);
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
         const data = await response.json();
         setPosts(data);
       } catch (error) {
@@ -34,15 +34,8 @@ function App() {
     <div className="App">
       <header className="App-header">
         <h1>Welcome to My React CRUD App</h1>
-        {posts.map((post) => (
-          <div key={post.id}>
-            <h2>{post.title}</h2>
-            <p>{post.content}</p>
-          </div>
-        ))}
+        <Posts posts={posts} />
       </header>
     </div>
   );
-}
-
-export default App;
+};
